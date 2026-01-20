@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: panel
+  namespace: pterodactyl
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: traefik-external
+  tls:
+  - hosts:
+    - pterodactyl.farh.net
+    secretName: panel-tls
+  rules:
+  - host: pterodactyl.farh.net
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: panel
+            port:
+              number: 80

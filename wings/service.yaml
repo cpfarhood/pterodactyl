@@ -5,8 +5,8 @@ metadata:
   labels:
     app.kubernetes.io/name: wings
   annotations:
-    external-dns.alpha.kubernetes.io/hostname: wings.animaniacs.farh.net
-    service.cilium.io/forwarding-mode: dsr
+    external-dns.alpha.kubernetes.io/hostname: "wings.animaniacs.farh.net"
+    service.cilium.io/forwarding-mode: "dsr"
 spec:
   type: LoadBalancer
   externalTrafficPolicy: Local
